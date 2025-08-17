@@ -1,0 +1,174 @@
+/* ===== Scoped Matrix Theme for Projects Page ===== */
+.projects-page {
+  background: #000;
+  overflow-x: hidden; /* Hide horizontal scroll only */
+  min-height: 100vh;
+  font-family: 'Roboto Condensed', monospace;
+  color: #0f0;
+  position: relative;
+}
+
+/* Rain effect scoped */
+/* .projects-page .rain {
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 0, 0.1) 0,
+    rgba(0, 255, 0, 0.2) 2px,
+    transparent 4px
+  );
+  animation: rain 10s linear infinite;
+  z-index: 1;
+} */
+
+/* Section container */
+.projects-page .projects-section-container {
+  max-width: 1200px;
+  margin: 60px auto 80px;
+  padding: 0 24px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Heading */
+.projects-page .projects-heading {
+  font-size: 2.8rem;
+  letter-spacing: 0.18em;
+  text-align: center;
+  margin-bottom: 42px;
+  color: #0f0;
+  text-shadow: 0 0 12px #0f0, 0 0 25px #0f0;
+  position: relative;
+  white-space: pre;
+}
+
+.projects-page .projects-heading::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  color: #0f0;
+  opacity: 0.13;
+  pointer-events: none;
+  text-shadow: 0 0 12px #0f0, 0 0 25px #0f0;
+  animation: glitch 2s infinite;
+  letter-spacing: 0.23em;
+}
+
+/* Project rows */
+.projects-page .project-content-row {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 1200px;
+  margin: 0 auto 50px;
+  flex-wrap: nowrap;
+}
+
+/* Shared box styles */
+.projects-page .project-image-box,
+.projects-page .project-text-box {
+  height: 230px;
+  min-height: 230px;
+  max-height: 230px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+/* Image box */
+.projects-page .project-image-box {
+  flex: 0 0 25%;
+  border: 2px solid #000;
+  background: #000;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.projects-page .project-image-box img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Text box */
+.projects-page .project-text-box {
+  flex: 0 0 75%;
+  padding: 28px 32px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #0f0;
+  box-shadow: 0 0 20px #0f0;
+  color: #0f0;
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  user-select: none;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.projects-page .project-text-box pre {
+  display: -webkit-box;
+  -webkit-line-clamp: 9;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+/* Slide-up animation */
+.projects-page .slide-up {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .projects-page .project-content-row {
+    flex-direction: column;
+    gap: 24px;
+    max-width: 95vw;
+    margin: 40px auto;
+  }
+
+  .projects-page .project-image-box,
+  .projects-page .project-text-box {
+    flex: 1 1 100%;
+    height: 180px;
+    min-height: 180px;
+    max-height: 180px;
+    opacity: 1 !important;
+    transform: none !important;
+    border-color: #0f0;
+  }
+}
+
+/* Keyframes */
+@keyframes rain {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-1px, 1px); }
+  40% { transform: translate(-1px, -1px); }
+  60% { transform: translate(1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0, 0); }
+}

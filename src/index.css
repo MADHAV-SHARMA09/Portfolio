@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Add to your global CSS file (e.g., index.css, App.css) */
+::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+
+* {
+  font-family: 'Roboto Condensed', sans-serif;
+}
+
+
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+}
+
+
+
+/* ================= NEON TEXT ================= */
+.neonText {
+  color: #03e9f4;
+  text-shadow:
+    0 0 5px #03e9f4,
+    0 0 10px #03e9f4,
+    0 0 20px #03e9f4;
+  transition: color 0.3s ease;
+}
+
+.neonText:hover {
+  color: white;
+}
+
+/* ================= NEON BUTTON ================= */
+.neon-button {
+  position: relative;
+  display: inline-block;
+  padding: 10px 24px;             /* Slimmer vertical size */
+  margin: 0;
+  color: #03e9f4;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: 0.5s;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 9999px;          /* Fully rounded pill shape */
+}
+
+.neon-button:hover {
+  background: #03e9f4;
+  color: #050801;
+  box-shadow: 
+    0 0 5px #03e9f4,
+    0 0 25px #03e9f4,
+    0 0 50px #03e9f4,
+    0 0 200px #03e9f4;
+}
+
+.neon-button span {
+  position: absolute;
+  display: block;
+}
+
+/* Top border animation */
+.neon-button span:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #03e9f4);
+  animation: animate1 1s linear infinite;
+}
+
+/* Right border animation */
+.neon-button span:nth-child(2) {
+  top: -100%;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #03e9f4);
+  animation: animate2 1s linear infinite;
+  animation-delay: 0.25s;
+}
+
+/* Bottom border animation (fixed value: added px) */
+.neon-button span:nth-child(3) {
+  bottom: -2px;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(270deg, transparent, #03e9f4);
+  animation: animate3 1s linear infinite;
+  animation-delay: 0.5s;
+}
+
+/* Left border animation */
+.neon-button span:nth-child(4) {
+  bottom: -100%;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(360deg, transparent, #03e9f4);
+  animation: animate4 1s linear infinite;
+  animation-delay: 0.75s;
+}
+
+
+/* ================= KEYFRAMES ================= */
+@keyframes animate1 {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+
+@keyframes animate2 {
+  0% { top: -100%; }
+  50%, 100% { top: 100%; }
+}
+
+@keyframes animate3 {
+  0% { right: -100%; }
+  50%, 100% { right: 100%; }
+}
+
+@keyframes animate4 {
+  0% { bottom: -100%; }
+  50%, 100% { bottom: 100%; }
+}
